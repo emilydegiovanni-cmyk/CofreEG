@@ -382,14 +382,14 @@ textarea:focus{outline:none;border-color:var(--rose)}
 .pl.done .pn b{color:var(--mute)}
 .mp,.rm{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute);background:none;border:0;cursor:pointer;text-decoration:none}
 .mp svg,.rm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.plyf{display:flex;align-items:center;gap:8px;color:var(--mute);font:600 14px var(--body)}.plyf input{width:18px;height:18px;accent-color:var(--ac)}.plsr{position:relative}.plsug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;background:var(--surf,#fff);border:1px solid rgba(var(--ac-rgb),.28);border-radius:18px;box-shadow:0 18px 40px rgba(18,35,58,.18);max-height:320px;overflow:auto}.plsug li{padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.plsug li:active,.plsug li:hover{background:rgba(var(--ac-rgb),.1)}.plsug b{font:600 15px var(--display)}.plsug small{color:var(--mute);font:500 13px var(--body)}.plsug .own b{color:var(--ink)}.plsug .st{color:var(--mute);font:500 13px var(--body);padding:10px 12px;cursor:default}.plsug .st:hover{background:none}
+.plyf{display:flex;align-items:center;gap:8px;color:var(--mute);font:600 14px var(--body)}.plyf input{width:18px;height:18px;accent-color:var(--ac)}.pul{color:inherit;text-decoration:underline;text-decoration-color:rgba(var(--ac-rgb),.5);text-underline-offset:3px}.plsr{position:relative}.plsug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;margin:0;padding:6px;list-style:none;background:var(--surf,#fff);border:1px solid rgba(var(--ac-rgb),.28);border-radius:18px;box-shadow:0 18px 40px rgba(18,35,58,.18);max-height:320px;overflow:auto}.plsug li{padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}.plsug li:active,.plsug li:hover{background:rgba(var(--ac-rgb),.1)}.plsug b{font:600 15px var(--display)}.plsug small{color:var(--mute);font:500 13px var(--body)}.plsug .own b{color:var(--ink)}.plsug .st{color:var(--mute);font:500 13px var(--body);padding:10px 12px;cursor:default}.plsug .st:hover{background:none}
 .plnone{color:var(--mute);margin-top:14px;text-align:center}
 </style>
 <h2>Lugares</h2>
 <p class="lead">Anotá los que quieras conocer. Tildalos cuando vayan.</p>
 <div class="plcard"><b id="plCount">0 de 0 visitados</b><div class="plbar"><i id="plBar"></i></div></div>
 <form class="pform" id="plForm" novalidate>
-  <div class="row1 plsr"><input type="text" id="plName" maxlength="80" placeholder="Buscá un lugar (ej: Leonor)" aria-label="Buscar lugar" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="add" type="submit">Sumar</button><ul class="plsug" id="plSug" hidden></ul></div>
+  <div class="row1 plsr"><input type="text" id="plName" maxlength="500" placeholder="Pegá un link o buscá un lugar" aria-label="Link o nombre del lugar" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="add" type="submit">Sumar</button><ul class="plsug" id="plSug" hidden></ul></div>
   <div class="pchips" id="plTypes"></div>
   <label class="plyf"><input type="checkbox" id="plYa"> Ya fuimos</label>
   <p class="err" id="plErr" role="alert" style="margin:0;min-height:0"></p>
@@ -1146,8 +1146,8 @@ $('plTypes').innerHTML=PT.map(function(t,i){
 function plRow(p){
  var t=ptype(p.type);
  return '<li class="pl'+(p.done?' done':'')+'" data-id="'+p.id+'" style="--c:'+t.c+'"><button type="button" class="chk" aria-pressed="'+(p.done?'true':'false')+'" aria-label="'+(p.done?'Desmarcar ':'Marcar como visitado: ')+esc(p.name)+'">'+ps('<path d="M5 12.5l4.5 4.5L19 7.5"/>')+'</button>'+
-  '<div class="pn"><b>'+esc(p.name)+'</b><small>'+(p.addr?esc(p.addr)+' · ':'')+t.n+' · lo sumó '+esc(S.names[p.by])+'</small></div>'+
-  '<a class="mp" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+(p.addr?' '+p.addr:''))+'" target="_blank" rel="noopener" aria-label="Ver '+esc(p.name)+' en el mapa">'+ps('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>')+'</a>'+
+  '<div class="pn"><b>'+(p.url?'<a class="pul" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.name)+'</a>':esc(p.name))+'</b><small>'+(p.addr?esc(p.addr)+' · ':'')+t.n+' · lo sumó '+esc(S.names[p.by])+'</small></div>'+
+  '<a class="mp" href="'+esc(p.url||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+(p.addr?' '+p.addr:''))))+'" target="_blank" rel="noopener" aria-label="Ver '+esc(p.name)+' en el mapa">'+ps('<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>')+'</a>'+
   '<button type="button" class="rm" aria-label="Sacar '+esc(p.name)+' de la lista">'+ps('<path d="M6 6l12 12M18 6 6 18"/>')+'</button></li>';
 }
 function renderLugares(){
@@ -1169,16 +1169,36 @@ $('plTodo').addEventListener('click',plClick);
 $('plDone').addEventListener('click',plClick);
 $('plForm').addEventListener('submit',function(e){
  e.preventDefault();
- var n=$('plName').value.trim();
+ var n=$('plName').value.trim();var pk0=(plPick&&plPick.url===n)?plPick:null;if(pk0)n=pk0.name;
  if(!n){$('plErr').style.minHeight='24px';$('plErr').textContent='Escribí el nombre del lugar.';$('plName').focus();return}
  $('plErr').textContent='';$('plErr').style.minHeight='0';
  var t=document.querySelector('input[name="pt"]:checked');
- var pk=(plPick&&plPick.name===n)?plPick:null;S.places.unshift({id:'l'+Date.now(),name:n,addr:pk?pk.addr:'',lat:pk?pk.lat:null,lon:pk?pk.lon:null,type:t?t.value:'otro',by:S.me,done:$('plYa').checked});$('plYa').checked=false;plPick=null;plHide();
+ var pk=(plPick&&(plPick.name===n))?plPick:null;S.places.unshift({id:'l'+Date.now(),name:n.slice(0,80),addr:pk?pk.addr||'':'',url:(pk&&pk.url)||plKeep||'',img:'',lat:pk?pk.lat:null,lon:pk?pk.lon:null,type:t?t.value:'otro',by:S.me,done:$('plYa').checked});$('plYa').checked=false;plPick=null;plKeep=null;$('plName').placeholder='Pegá un link o buscá un lugar';plHide();
  save();$('plName').value='';renderLugares();
 });
 $('plName').addEventListener('input',function(){$('plErr').textContent='';$('plErr').style.minHeight='0'});
 /* Buscador de lugares (OpenStreetMap / Photon) */
-var plPick=null,plT=null,plSeq=0;
+var plPick=null,plT=null,plSeq=0,plKeep=null;
+function plUrlName(u){
+ try{var x=new URL(u),h=x.hostname.replace(/^www\./,''),m;
+  if(/google\./.test(h)||/goo\.gl/.test(h)){m=x.pathname.match(/\/maps\/place\/([^\/@]+)/);if(m)return decodeURIComponent(m[1].replace(/\+/g,' '));return 'Lugar de Google Maps'}
+  if(/instagram\.com/.test(h)){m=x.pathname.split('/').filter(Boolean);if(m[0]&&!/^(p|reel|reels|explore|stories|tv)$/.test(m[0]))return '@'+m[0];return 'Lugar de Instagram'}
+  return h}catch(e){return 'Lugar'}}
+function plClean(t){return String(t||'').replace(/\s*[-–]\s*Google Maps.*$/i,'').replace(/\s*[•·|]\s*Instagram.*$/i,'').replace(/\s+on Instagram.*$/i,'').trim()}
+function plLink(url){
+ var my=++plSeq,u=$('plSug'),base=plUrlName(url);
+ plPick={name:base,addr:'',url:url,img:'',generic:/^Lugar/.test(base)};
+ u.hidden=false;u.innerHTML='<li class="st">Leyendo el link…</li>';
+ fetch('https://api.microlink.io/?url='+encodeURIComponent(url)).then(function(r){return r.json()}).then(function(j){
+  if(my!==plSeq)return;var d=j&&j.data||{},t=plClean(d.title);
+  if(t&&!/^(google maps|instagram|before you continue|consent)/i.test(t)&&t.length>1){plPick.name=t.slice(0,80);plPick.generic=false}
+  if(d.url&&!/consent\.|accounts\.google/.test(d.url))plPick.url=d.url.length<400?d.url:url;
+    plPick.url=url;
+  $('plName').value=plPick.url;
+  u.innerHTML='<li class="own" data-ok="1"><b>'+esc(plPick.name)+'</b><small>'+(plPick.generic?'Tocá y ponele el nombre':'Tocá para anotar este lugar')+'</small></li>';
+ }).catch(function(){if(my!==plSeq)return;u.innerHTML='<li class="own" data-ok="1"><b>'+esc(base)+'</b><small>Tocá para anotar este lugar</small></li>'});
+}
+
 function plHide(){var u=$('plSug');u.hidden=true;u.innerHTML=''}
 function plGuess(p){var k=(p.osm_value||'')+' '+(p.osm_key||'');
  if(/restaurant|fast_food|pub|bar|food_court|biergarten|ice_cream|bakery/.test(k))return 'comer';
@@ -1199,12 +1219,14 @@ function plSearch(q){
  }).catch(function(){if(my!==plSeq)return;u.innerHTML='<li class="own" data-own="1"><b>Anotar «'+esc(q)+'» tal cual</b><small>No pude buscar ahora</small></li>'});
 }
 $('plName').addEventListener('input',function(){
- plPick=null;clearTimeout(plT);var q=this.value.trim();
+ var _pp=plPick;plPick=null;clearTimeout(plT);var q=this.value.trim();if(_pp&&_pp.url&&q&&!/^https?:\/\//i.test(q)&&_pp.name!==q)plKeep=_pp.url;if(!q)plKeep=null;
+ if(/^https?:\/\//i.test(q)){plLink(q);return}
  if(q.length<3){plSeq++;plHide();return}
  plT=setTimeout(function(){plSearch(q)},350);
 });
 $('plSug').addEventListener('click',function(e){
  var li=e.target.closest('li');if(!li||li.classList.contains('st'))return;
+ if(li.dataset.ok){plHide();if(plPick&&plPick.generic){plKeep=plPick.url;plPick=null;var nm=$('plName');nm.value='';nm.placeholder='Escribí el nombre y tocá Sumar';nm.focus();return}$('plForm').dispatchEvent(new Event('submit',{cancelable:true}));return}
  if(li.dataset.own){plHide();return}
  var x=this._f&&this._f[+li.dataset.i];if(!x)return;
  var p=x.properties,c=x.geometry&&x.geometry.coordinates||[];
