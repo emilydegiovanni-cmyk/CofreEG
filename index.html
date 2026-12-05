@@ -478,6 +478,7 @@ textarea:focus{outline:none;border-color:var(--rose)}
 .dck .ckb:disabled{cursor:default}
 .dck .ckr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;position:relative}
 .dck .ckp{background:rgba(18,35,58,.06);border-radius:14px;padding:10px 12px}
+.dck .ckl{display:block;margin:12px 0 0;font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .dck .ckp small{display:block;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .dck .ckp span{font:600 15px var(--body)}
 .dck .mt{grid-column:1/-1;font-style:normal;font:700 12.5px var(--body);color:#0B6B4C;background:#D6F5E8;border-radius:99px;padding:4px 10px;justify-self:start}
@@ -1630,19 +1631,19 @@ amo:['¿Cómo sabés cuando alguien te quiere?','¿Qué gesto chiquito te derrit
 sue:['¿Qué lugar tranquilo te gustaría tener para escaparte?','¿Qué viaje tenés pendiente?','¿Qué plan te gustaría que salga en el cofre?','¿Qué te gustaría aprender este año?','¿Cómo sería tu lugar ideal para vivir?','¿Qué te gustaría hacer una vez en la vida?','¿Qué proyecto te hace ilusión hoy?','¿Qué cosa simple te hace feliz últimamente?','¿Qué haría tu versión más valiente?','¿Qué trabajo harías si el dinero no importara?','¿Cómo sería tu día perfecto de vacaciones?','¿Qué lugar del mundo te gustaría conocer?','¿Qué meta tenés para el próximo mes?','¿Qué cosa te gustaría dejar de postergar?','¿Qué cosa te gustaría tener algún día, aunque sea chica?','¿Qué hobby te gustaría empezar?'],
 dia:['¿Qué fue lo mejor de hoy?','¿Qué te hizo reír hoy?','¿Qué te sorprendió hoy?','¿Con qué ánimo terminás el día?','¿Qué te gustaría que pase mañana?','¿Qué fue lo más rico que comiste hoy?','¿Algo que hoy te costó más de lo que pensabas?','¿Qué pequeña cosa te alegró el día?','¿Con quién hablaste hoy que te hizo bien?','¿Qué aprendiste hoy?','¿Qué momento de hoy repetirías?','¿En qué momento del día te acordaste de mí?','¿Qué cosa te gustaría haber hecho distinto hoy?','¿Qué canción te acompañó hoy?'],
 eoa:['¿Playa o sierras? Elegí y contá por qué.','¿Mate o café? Elegí y contá por qué.','¿Madrugar o trasnochar? Elegí y contá por qué.','¿Cine en casa o salir al cine? Elegí y contá por qué.','¿Dulce o salado? Elegí y contá por qué.','¿Verano o invierno? Elegí y contá por qué.','¿Asado o pizza? Elegí y contá por qué.','¿Película o serie? Elegí y contá por qué.','¿Ciudad o campo? Elegí y contá por qué.','¿Perro o gato? Elegí y contá por qué.','¿Llegar temprano o llegar justo? Elegí y contá por qué.','¿Planificar todo o improvisar? Elegí y contá por qué.','¿Ducha a la mañana o a la noche? Elegí y contá por qué.','¿Mensaje o llamada? Elegí y contá por qué.','¿Viaje en auto o en avión? Elegí y contá por qué.','¿Música de fondo o silencio? Elegí y contá por qué.','¿Cocinar o pedir? Elegí y contá por qué.','¿Helado de chocolate o de dulce de leche? Elegí y contá por qué.','¿Quedarte en casa o salir un sábado a la noche? Elegí y contá por qué.','¿Sorpresa o plan avisado? Elegí y contá por qué.']};
-var CK=[['Un superpoder medio inútil: ¿cuál elegís?',['Hablar con las plantas','Saber siempre qué hora es','Que nunca se te enfríe el café']],['Para comer toda la vida, ¿qué elegís?',['Milanesa con puré','Pizza','Empanadas']],['Te quedás en una isla desierta, ¿qué te llevás?',['Una guitarra','Un libro infinito','Una heladera llena']],['¿Qué animal serías?',['Gato','Perro','Carpincho']],['Domingo perfecto: ¿cuál elegís?',['Siesta larga','Asado con amigos','Maratón de series']],['¿Qué te da más fiaca?',['Lavar los platos','Hacer la cama','Sacar la basura']],['Apocalipsis zombie: ¿qué rol tenés?',['El líder','El que consigue la comida','El que se esconde primero']],['¿Qué nunca harías?',['Tirarte en bungee','Cantar en un karaoke','Comer un bicho']],['¿Qué sabor de helado sos?',['Dulce de leche','Chocolate','Limón']],['Karaoke: ¿qué cantás?',['Una cumbia','Rock nacional','Un tango']],['¿Qué desayuno elegís?',['Medialunas','Tostadas con dulce de leche','Mate con bizcochitos']],['¿Cuál de estas series arrancás esta noche?',['Una de misterio','Una comedia','Un documental raro']],['¿Qué superpoder elegís?',['Volar','Ser invisible','Leer mentes']],['¿Dónde dormís mejor?',['Lado izquierdo','Lado derecho','En el medio, ocupando todo']],['Juntada ideal: ¿cuál elegís?',['Cena tranquila','Fiesta hasta tarde','Caminata y helado']],['¿Qué ruido te pone loco?',['Alguien masticando','Una uña en el pizarrón','El despertador']],['Te regalan un viaje: ¿a dónde?',['A la playa','A la montaña','A una ciudad enorme']],['¿Qué te toca en un asado?',['Parrillero','El que pica y come','El que lava después']],['¿Qué hacés con un día libre y sin plata?',['Dormir hasta tarde','Caminar sin rumbo','Ordenar algo que da vergüenza']],['¿Qué sabés hacer mejor?',['Cocinar algo rico','Hacer reír','Encontrar cosas perdidas']],['¿Qué cosa guardás aunque no sirva?',['Cables','Frascos','Ropa que ya no uso']],['¿Qué elegís para tomar a la tarde?',['Mate','Café con leche','Licuado']],['Si fueras un meme, ¿cuál serías?',['El gato confundido','El perro en llamas que dice está todo bien','Un carpincho tranquilo']],['¿Cuál sería tu apodo ideal?',['El Misterioso','El Gourmet','El Tranquilo']],['¿Qué te da más risa?',['Un tropezón','Un chiste malo','Un video de animales']],['¿Qué tarea elegís siempre?',['Cocinar','Lavar','Manejar']],['Una cena: ¿cuál elegís?',['Pizza en el sillón','Sushi','Un asado']],['¿Qué te pondrías sin dudar?',['Pantuflas todo el día','Un sombrero ridículo','Una capa de superhéroe']],['En un auto largo: ¿qué elegís?',['Música bien fuerte','Un podcast','Charlar todo el viaje']],['¿Qué te da más curiosidad?',['Cómo es el fondo del mar','Cómo es el espacio','Cómo son los dinosaurios']],['¿Con qué te dormís siempre?',['Con ruido de fondo','Con silencio total','Con el celular en la mano']],['Una mascota rara: ¿cuál elegís?',['Una tortuga gigante','Un loro que habla','Una cabra']],['¿Cuál sería tu postre perfecto?',['Flan con dulce de leche','Helado','Chocolate caliente']],['¿Qué te pondría de buen humor ya mismo?',['Una pizza','Un baile en la cocina','Un abrazo largo']],['¿Qué es lo primero que hacés al despertar?',['Mirar el celular','Tomar agua','Quedarte un rato más']],['¿Cuál es tu palabra más usada?',['Bueno','Dale','Obvio']],['¿A qué serías bueno sin entrenar?',['Bailar','Cantar','Correr']],['¿Cuál elegís para pasar un día de lluvia?',['Peli y manta','Cocinar algo largo','Juegos de mesa']]];
+var CK=[["Un sábado perfecto empieza con…", ["Desayuno largo en la cama", "Salir temprano a hacer algo", "Dormir hasta tarde, sin alarma"]], ["Para una escapada de fin de semana…", ["Playa", "Sierras", "Una ciudad nueva"]], ["Una cena ideal es…", ["Asado con todos", "Algo rico para dos, en casa", "Salir a un lugar lindo"]], ["Una noche tranqui es…", ["Película y manta", "Juntada con amigos", "Cocinar y charlar"]], ["Cuando hay un problema, lo primero es…", ["Hablarlo enseguida", "Pensarlo a solas", "Distraerse un rato"]], ["El regalo que más disfruta…", ["Algo hecho a mano", "Una experiencia", "Algo que necesitaba"]], ["De mañana necesita…", ["Mate", "Café", "Silencio y nada más"]], ["Un día de lluvia es de…", ["Series y pizza", "Juegos de mesa", "Siesta larga"]], ["En un viaje prefiere…", ["Itinerario armado", "Improvisar sobre la marcha", "Un poco de cada cosa"]], ["Lo que más lo derrite es…", ["Un mensaje de “pensé en vos”", "Que le tengan algo rico preparado", "Que se acuerden de un detalle chiquito"]], ["Con un millón de dólares, primero…", ["Un viaje largo", "Una casa propia", "Ahorrar y no decir nada"]], ["En una juntada es de…", ["Hablar con todos", "Quedarse con una o dos personas", "Ser quien organiza"]], ["Después de un día larguísimo necesita…", ["Silencio un rato", "Que le cuenten algo", "Un abrazo y cero preguntas"]], ["Para un cumpleaños elige…", ["Juntada grande", "Algo íntimo", "Un viaje o salida distinta"]], ["Le da más fiaca…", ["Cocinar a la noche", "Ordenar", "Salir cuando ya está en pijama"]], ["Para un postre elige…", ["Helado", "Chocolate", "Dulce de leche"]], ["Una cita ideal es…", ["Comer y caminar", "Cine o teatro", "Una actividad nueva"]], ["A la mañana prefiere…", ["Salir rápido", "Arrancar con calma", "Cinco minutitos más"]], ["Para escuchar manejando…", ["Cumbia y pop de los 2000", "Rock nacional", "Lo que salga en la playlist"]], ["Una sorpresa que le encantaría…", ["Una salida armada por el otro", "Una carta o algo escrito", "Un viaje sin avisar"]]];
 function catObj(id){return DC.filter(function(c){return c.id===id})[0]}
 function mkCk(r){
- var usedC={};(S.dh||[]).slice(0,10).forEach(function(d){if(d.ck&&d.ck.v===2)d.ck.i.forEach(function(x){usedC[x]=1})});
+ var usedC={};(S.dh||[]).slice(0,10).forEach(function(d){if(d.ck&&d.ck.v===3)d.ck.i.forEach(function(x){usedC[x]=1})});
  var ci=CK.map(function(_,i){return i}).filter(function(i){return !usedC[i]}),cks=[];
  while(cks.length<3&&ci.length){cks.push(ci.splice(Math.floor(r()*ci.length),1)[0])}
- return {v:2,i:cks,t:[[],[]],d:[false,false]};
+ return {v:3,i:cks,t:[[],[]],g:[[],[]],d:[false,false]};
 }
 function todayQs(){
  var k=dayKey();
  if(S.dq&&S.dq.qs&&S.dq.qs.some(function(q){return !DQ[q.c]}))S.dq=null;
  S.dh=(S.dh||[]).filter(function(h){return h.qs&&h.qs.every(function(q){return DQ[q.c]})});
- if(S.dq&&(!S.dq.ck||S.dq.ck.v!==2))S.dq.ck=mkCk(rng('ck'+k));
+ if(S.dq&&(!S.dq.ck||S.dq.ck.v!==3))S.dq.ck=mkCk(rng('ck'+k));
  if(!S.dq||S.dq.day!==k){
   if(S.dq&&S.dq.day){S.dh=S.dh||[];S.dh.unshift(S.dq);S.dh=S.dh.slice(0,30)}
   var used={};(S.dh||[]).forEach(function(d){d.qs.forEach(function(q){used[q.c+q.i]=1})});
@@ -1670,23 +1671,28 @@ function dCardHTML(d,qi,live){
 }
 
 function ckHTML(d,live){
- var c=d.ck;if(!c||c.v!==2)return '';
- var me=S.me,ot=other(),both=c.d[me]&&c.d[ot],match=0;
- var h='<div class="dq dck"><span class="chip" style="color:#12233A;background:rgba(18,35,58,.08)">Elegí, sin pensar mucho</span>';
+ var c=d.ck;if(!c||c.v!==3)return '';
+ var me=S.me,ot=other(),both=c.d[me]&&c.d[ot],hit=[0,0];
+ var h='<div class="dq dck"><span class="chip" style="color:#12233A;background:rgba(18,35,58,.08)">¿Cuánto nos conocemos?</span>';
  c.i.forEach(function(ci,j){
   var it=CK[ci];
-  h+='<p class="q" style="margin-top:'+(j?'18px':'12px')+'">'+esc(it[0])+'</p>';
+  h+='<p class="q" style="margin-top:'+(j?'20px':'12px')+'">'+esc(it[0])+'</p>';
   if(both){
-   var same=c.t[me][j]===c.t[ot][j];if(same)match++;
-   h+='<div class="ckr">'+[me,ot].map(function(u){return '<div class="ckp"><small>'+esc(S.names[u])+'</small><span>'+esc(it[1][c.t[u][j]])+'</span></div>'}).join('')+(same?'<em class="mt">Coinciden</em>':'')+'</div>';
+   h+='<div class="ckr">';
+   [me,ot].forEach(function(u){
+    var v=1-u,right=c.g[v][j]===c.t[u][j];if(right)hit[v]++;
+    h+='<div class="ckp"><small>'+esc(S.names[u])+' eligió</small><span>'+esc(it[1][c.t[u][j]])+'</span><small style="margin-top:6px">'+esc(S.names[v])+' pensó</small><span>'+esc(it[1][c.g[v][j]])+(right?' ✓':'')+'</span></div>';
+   });
+   h+='</div>';
   }else{
    var lock=c.d[me]||!live;
-   h+=it[1].map(function(o,oi){var on=c.t[me][j]===oi;return '<button type="button" class="ckb'+(on?' on':'')+'" data-d="ck" data-j="'+j+'" data-o="'+oi+'"'+(lock?' disabled':'')+'><i>'+(on?'✓':'')+'</i>'+esc(o)+'</button>'}).join('');
+   h+='<small class="ckl">Vos, ¿qué elegís?</small>'+it[1].map(function(o,oi){var on=c.t[me][j]===oi;return '<button type="button" class="ckb'+(on?' on':'')+'" data-d="ck" data-j="'+j+'" data-o="'+oi+'"'+(lock?' disabled':'')+'><i>'+(on?'✓':'')+'</i>'+esc(o)+'</button>'}).join('');
+   h+='<small class="ckl">¿Qué creés que elige '+esc(S.names[ot])+'?</small>'+it[1].map(function(o,oi){var on=c.g[me][j]===oi;return '<button type="button" class="ckb'+(on?' on':'')+'" data-d="cg" data-j="'+j+'" data-o="'+oi+'"'+(lock?' disabled':'')+'><i>'+(on?'✓':'')+'</i>'+esc(o)+'</button>'}).join('');
   }
  });
- if(both)h+='<p class="st" style="margin-top:14px">Coincidieron en '+match+' de '+c.i.length+'.</p>';
+ if(both)h+='<p class="st" style="margin-top:14px">'+esc(S.names[me])+' acertó '+hit[me]+' de '+c.i.length+' · '+esc(S.names[ot])+' acertó '+hit[ot]+' de '+c.i.length+'.</p>';
  else{
-  var ready=c.i.every(function(_,j){return c.t[me][j]!==undefined});
+  var ready=c.i.every(function(_,j){return c.t[me][j]!==undefined&&c.g[me][j]!==undefined});
   if(live&&!c.d[me])h+='<div class="row" style="margin-top:12px"><button class="btn rose" data-d="ckok" type="button"'+(ready?'':' disabled')+'>Listo</button></div>';
   else h+='<p class="st">'+(c.d[me]?'Ya elegiste. ':'')+(c.d[ot]?esc(S.names[ot])+' ya eligió.':'Todavía no eligió '+esc(S.names[ot])+'.')+'</p>';
  }
@@ -1704,8 +1710,8 @@ $('dNow').addEventListener('click',function(){S.dNow=true;save();renderDiario()}
 $('dNext').addEventListener('click',function(){S.dayOff=(S.dayOff||0)+1;S.dNow=true;save();renderDiario()});
 $('dList').addEventListener('click',function(e){
  var b=e.target.closest('[data-d]');if(!b)return;var qi=+b.dataset.q,d=S.dq;
- if(b.dataset.d==='ck'){var jj=+b.dataset.j;if(!d.ck.d[S.me]){d.ck.t[S.me][jj]=+b.dataset.o;save();renderDiario()}return}
- if(b.dataset.d==='ckok'){if(!d.ck.i.every(function(_,j){return d.ck.t[S.me][j]!==undefined}))return;d.ck.d[S.me]=true;save();renderDiario();return}
+ if(b.dataset.d==='ck'||b.dataset.d==='cg'){var jj=+b.dataset.j;if(!d.ck.d[S.me]){d.ck[b.dataset.d==='ck'?'t':'g'][S.me][jj]=+b.dataset.o;save();renderDiario()}return}
+ if(b.dataset.d==='ckok'){if(!d.ck.i.every(function(_,j){return d.ck.t[S.me][j]!==undefined&&d.ck.g[S.me][j]!==undefined}))return;d.ck.d[S.me]=true;save();renderDiario();return}
  if(b.dataset.d==='ok'){var t=$('dt'+qi).value.trim();if(!t){$('dt'+qi).focus();return}d.a[S.me][qi]=t}else d.a[S.me][qi]='';
  save();renderDiario();
 });
