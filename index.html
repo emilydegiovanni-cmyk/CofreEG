@@ -1782,7 +1782,7 @@ cancer:{n:'Cáncer',f:'Agua',c1:'#2BB8F0',c2:'#7C9BFF',
  b:['Con tu pareja, compartir algo rico y simple te acomoda el día.','En el vínculo, ir despacio es una forma de cuidar.','Un detalle chiquito dice más que muchas palabras.','Contale cómo te sentís, aunque sea en una frase.'],
  c:['Celeste','Plata','Azul suave','Blanco'],e:['Tranquila','Media','Serena','Sensible']},
 join:['Fuego y agua: hoy se equilibran si uno pone ganas y el otro calma.','Aries propone, Cáncer cuida el ritmo. Buen día para un plan en común.','Si uno acelera, el otro puede frenar con una sonrisa.','Hoy se entienden mejor haciendo algo juntos que hablándolo.','Un plan simple y sin apuro les sale redondo.']};
-var hSign='aries';
+var hSign='aries',HDAY='';
 var SG=['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
 function moonLon(dt){var d=(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate(),15)-Date.UTC(2000,0,1,12))/86400000,R=Math.PI/180;
  var L=218.316+13.176396*d,M=134.963+13.064993*d,Ms=357.529+0.98560028*d,D=297.850+12.190749*d;
@@ -1894,9 +1894,9 @@ function areaTx(key,houses,sg,sk,el){
  return h2.join(' ');
 }
 function renderHoro(){
- var k=dayKey(),r=rng('h'+hSign+k);
- var dt=new Date();dt.setDate(dt.getDate()+(S.dayOff||0));
- $('hDate').textContent=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+ var dt=new Date(),k=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(),r=rng('h'+hSign+k);
+ var hd=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});hd=hd.charAt(0).toUpperCase()+hd.slice(1);
+ $('hDate').textContent='Hoy es '+hd;HDAY=k;
  document.querySelectorAll('#hTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===hSign)});
  var sk=skyNow(dt),mi=Math.floor(sk.P.lun/30),el=mi%4,sun=Math.floor(sk.P.sol/30),rA=(mi+12)%12,rC=(mi-3+12)%12,o='';
  function pk(a){return a[Math.floor(r()*a.length)]}
@@ -1937,7 +1937,7 @@ var LOGO='<img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAC
 
 $('brandLogo').innerHTML=LOGO;
 function renderSky(){
- var dt=new Date();dt.setDate(dt.getDate()+(S.dayOff||0));
+ var dt=new Date();
  var mi=Math.floor(moonLon(dt)/30),own=S.me===0?'aries':'cancer';
  $('skyCard').innerHTML='<i class="'+(S.me===0?'ga':'gc')+'">'+GS[S.me]+'</i><span><b>Luna en '+SG[mi]+'</b><small>Tu horóscopo de hoy, '+(S.me===0?'Aries':'Cáncer')+'</small></span>';
 }
@@ -2014,7 +2014,7 @@ function start(){
  bootAll();
  pullState(true).catch(function(){});
  setInterval(function(){var a=document.activeElement;if(pushing||dirty||(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')))return;pullState(false).catch(function(){})},9000);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)pullState(false).catch(function(){})});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden){pullState(false).catch(function(){});try{var n=new Date();if(HDAY&&HDAY!==n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()){renderHoro();renderSky()}}catch(e){}}});
 }
 (function(){
  var _sv=save;save=function(){var r=_sv();if(sess&&mySlot!==null)schedPush();return r};
