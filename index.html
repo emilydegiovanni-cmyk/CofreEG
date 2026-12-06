@@ -2092,6 +2092,9 @@ function renderHoro(){
   o+='<div class="hsec"><b>Tu temporada</b><p>El Sol recorre tu casa '+hs+': este mes el foco está en '+HT[hs-1]+'.</p></div>';
   o+='<div class="hsec"><b>Telón de fondo</b><p>Saturno transita tu casa '+ht+': este ciclo pide madurez y compromiso en '+HT[ht-1]+'. Júpiter transita tu casa '+hj+': hay crecimiento y oportunidades en '+HT[hj-1]+'.</p></div>';
  }
+ var PN={sol:'Sol',lun:'Luna',mer:'Mercurio',ven:'Venus',mar:'Marte',jup:'Júpiter',sat:'Saturno'};
+ var bl=['sol','lun','mer','ven','mar','jup','sat'].map(function(q){var x=sk.P[q];return PN[q]+' en '+SG[Math.floor(x/30)]+' '+dgr(x)+(sk.RE[q]?' (retrógrado)':'')+(hSign==='juntos'?'':' · casa '+houseOf(x,hSign==='aries'?0:3))}).join('; ');
+ o+='<div class="hsec"><b>De dónde sale esto</b><p>'+bl+'.</p><p style="opacity:.75;font-size:13px">Las posiciones son astronómicas, de este momento'+(hSign==='juntos'?'':'. Las casas se cuentan desde tu signo (tu signo es la casa 1)')+'. Los textos son interpretaciones generales que escribimos nosotros: no son predicciones.</p></div>';
  $('hCard').innerHTML=o;
  $('hJoin').innerHTML='<div style="font-size:13px">Más lecturas del día: <a href="https://www.hola.com/horoscopo/" target="_blank" rel="noopener" style="color:var(--ac-ink)">Hola</a> · <a href="https://www.lanacion.com.ar/horoscopo/" target="_blank" rel="noopener" style="color:var(--ac-ink)">La Nación</a></div>';
 }
