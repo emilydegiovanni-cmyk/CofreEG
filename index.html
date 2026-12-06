@@ -2060,6 +2060,46 @@ function areaTx(key,houses,sg,sk,el){
  if(h2.length<2)h2.push(PB[key][el]);
  return h2.join(' ');
 }
+
+/* Eventos reales del día: ingresos y aspectos exactos */
+var BD=['sol','lun','mer','ven','mar','jup','sat'],BN={sol:'el Sol',lun:'la Luna',mer:'Mercurio',ven:'Venus',mar:'Marte',jup:'Júpiter',sat:'Saturno'},
+ BT={sol:'la energía y el ánimo',lun:'lo emocional',mer:'la comunicación y las ideas',ven:'el amor y el placer',mar:'el impulso',jup:'la expansión y la suerte',sat:'los límites y la responsabilidad'},
+ AM={0:'se juntan y se potencian',60:'se llevan bien y abren una oportunidad',90:'chocan y empujan a actuar',120:'fluyen sin esfuerzo',180:'piden equilibrar dos fuerzas'},
+ AN={0:'en conjunción con',60:'en sextil con',90:'en cuadratura con',120:'en trígono con',180:'en oposición a'};
+function lonAt(b,t){return skyNow(new Date(t)).P[b]}
+function hhmm(t){return new Date(t).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})}
+function wrap180(x){return ((x%360)+540)%360-180}
+function bisect(f,t0,t1){for(var i=0;i<18;i++){var m=(t0+t1)/2;if(f(t0)*f(m)<=0)t1=m;else t0=m}return (t0+t1)/2}
+function dayEvents(dt){
+ var t0=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),t1=t0+86400000,A=skyNow(new Date(t0)).P,B=skyNow(new Date(t1)).P,ev=[];
+ BD.forEach(function(b){
+  if(Math.floor(A[b]/30)!==Math.floor(B[b]/30)){
+   var tg=Math.floor(B[b]/30)*30,t=bisect(function(x){return wrap180(lonAt(b,x)-tg)},t0,t1);
+   ev.push({t:t,k:'ing',b:b,sg:Math.floor(B[b]/30),w:b==='lun'?2:3})}
+ });
+ for(var i=0;i<BD.length;i++)for(var j=i+1;j<BD.length;j++){
+  var a=BD[i],c=BD[j];
+  [0,60,90,120,180].forEach(function(an){
+   (an===0||an===180?[an]:[an,-an]).forEach(function(sa){
+    var g=function(x){return wrap180(lonAt(a,x)-lonAt(c,x)-sa)},g0=g(t0),g1=g(t1);
+    if(Math.abs(g0)<40&&Math.abs(g1)<40&&g0*g1<=0){ev.push({t:bisect(g,t0,t1),k:'asp',a:a,b:c,an:an,w:a==='lun'?2:4})}
+   })})}
+ ev.sort(function(x,y){return y.w-x.w||x.t-y.t});
+ return {ev:ev.slice(0,4).sort(function(x,y){return x.t-y.t}),m0:A.lun,m1:B.lun}
+}
+function evHTML(dt,sgs){
+ var d=dayEvents(dt),sgn=sgs.length===1?sgs[0]:null,out=[];
+ function hs(lon){return sgn===null?'':' (para vos, casa '+houseOf(lon,sgn)+')'}
+ d.ev.forEach(function(e){
+  var T=hhmm(e.t);
+  if(e.k==='ing'){var lon=e.sg*30+1;out.push('<p><strong>'+BN[e.b].charAt(0).toUpperCase()+BN[e.b].slice(1)+' entra en '+SG[e.sg]+' a las '+T+'.</strong> '+(sgn===null?'Cambia el clima de '+BT[e.b]+'.':'En lo que tiene que ver con '+BT[e.b]+', el foco pasa a '+HT[houseOf(lon,sgn)-1]+' (casa '+houseOf(lon,sgn)+').')+'</p>')}
+  else{var la=lonAt(e.a,e.t),lb=lonAt(e.b,e.t);out.push('<p><strong>'+BN[e.a].charAt(0).toUpperCase()+BN[e.a].slice(1)+' '+AN[e.an]+' '+BN[e.b]+', exacto a las '+T+'.</strong> Se cruzan '+BT[e.a]+' y '+BT[e.b]+': '+AM[e.an]+'.'+(sgn===null?'':(houseOf(la,sgn)===houseOf(lb,sgn)?' Se activa tu casa '+houseOf(la,sgn)+'.':' Se activan tus casas '+houseOf(la,sgn)+' y '+houseOf(lb,sgn)+'.'))+'</p>')}
+ });
+ if(!out.length)out.push('<p>Hoy no hay ingresos ni aspectos exactos; el cielo sigue su curso.</p>');
+ var m0=Math.floor(d.m0%30),m1=Math.floor(d.m1%30),s0=SG[Math.floor(d.m0/30)],s1=SG[Math.floor(d.m1/30)];
+ out.push('<p style="opacity:.8;font-size:14px">La Luna recorre hoy de '+m0+'° de '+s0+' a '+m1+'° de '+s1+'.</p>');
+ return '<div class="hsec"><b>Lo que pasa hoy en el cielo</b>'+out.join('')+'</div>';
+}
 var WD=['Domingo, día del Sol: pide brillo propio, descanso y cosas hechas con ganas.','Lunes, día de la Luna: se siente todo más a flor de piel y conviene empezar suave.','Martes, día de Marte: hay energía para animarse y resolver lo pendiente.','Miércoles, día de Mercurio: ideal para hablar claro, escribir y poner ideas en orden.','Jueves, día de Júpiter: se abre la puerta a lo generoso, lo grande y lo que crece.','Viernes, día de Venus: pide placer, belleza y tiempo para el vínculo.','Sábado, día de Saturno: ordena, sostiene y premia lo que se hace con paciencia.'];
 function dgr(x){return Math.floor(x%30)+'°'}
 function renderHoro(){
@@ -2074,6 +2114,7 @@ function renderHoro(){
   var hA=houseOf(sk.P.lun,0),hC=houseOf(sk.P.lun,3);
   o+='<div class="hc" style="--c1:#FF5A36;--c2:#2BB8F0"><span class="fe">Sol en '+SG[sun]+' '+dgr(sk.P.sol)+' · Luna en '+SG[mi]+' '+dgr(sk.P.lun)+' · '+PHN[sk.ph]+'</span><h3>Los dos, hoy</h3><p><em>'+WD[dt.getDay()]+'</em></p><p>'+JM[mi]+'</p>';
   o+='<div class="meter"><span>Sintonía del día</span><b>'+pc+'%</b><i><em style="width:'+pc+'%"></em></i><small>'+lab+'</small></div></div>';
+  o+=evHTML(dt,[0,3]);
   o+='<div class="hsec"><b>Qué pasa con cada uno</b><div class="chips"><span style="--c:'+TH[0].ac+'">Aries · Luna '+aspTx(rA)+'</span><span style="--c:'+TH[1].ac+'">Cáncer · Luna '+aspTx(rC)+'</span></div><p><strong>Aries:</strong> la Luna pasa por su casa '+hA+' y activa '+HT[hA-1]+'. '+REL.aries[rA]+'</p><p style="margin-top:8px"><strong>Cáncer:</strong> la Luna pasa por su casa '+hC+' y activa '+HT[hC-1]+'. '+REL.cancer[rC]+'</p></div>';
   var tone=(sa>=2&&sc>=2)?'Hoy la Luna los trata bien a los dos: lo que uno propone, el otro lo recibe con facilidad.':(sa<2&&sc<2&&(sa===0||sc===0)&&(sa===0&&sc===0))?'La Luna los tensa a los dos al mismo tiempo: hay más chance de roces. Bajen el ritmo y no tomen todo personal.':((sa>=2&&sc===0)||(sc>=2&&sa===0))?'Uno de los dos la pasa más fácil que el otro hoy. Si alguno está más sensible o inquieto, el otro puede ser su apoyo.':'Hoy cada uno va un poco a su ritmo. No hace falta forzar la sincronía: se encuentran en lo simple.';
   var elx=['Luna de fuego: Aries se enciende y Cáncer puede sentirse acelerado. El diálogo suaviza.','Luna de tierra: ordena a ambos. Aries baja a lo concreto y Cáncer se siente sostenido.','Luna de aire: más charla y ligereza. Aries disfruta el ida y vuelta y Cáncer puede sentirse algo lejos de lo emocional.','Luna de agua: la sensibilidad está alta. Cáncer está en su elemento y Aries aprende a escuchar.'][el];
@@ -2086,6 +2127,7 @@ function renderHoro(){
   var s=HS[hSign],sg=hSign==='aries'?0:3,rel=(mi-sg+12)%12,hm=houseOf(sk.P.lun,sg);
   var main=sk.ev.length?MA[sk.ev[0].k][sk.ev[0].t?0:1]:REL[hSign][rel];
   o+='<div class="hc" style="--c1:'+s.c1+';--c2:'+s.c2+'"><span class="fe">'+s.f+' · Sol en '+SG[sun]+' '+dgr(sk.P.sol)+' · Luna en '+SG[mi]+' '+dgr(sk.P.lun)+' · casa '+hm+'</span><h3>'+s.n+'</h3><p><em>'+WD[dt.getDay()]+'</em></p><p>'+MH[hm-1]+'</p><p>'+main+'</p><dl><div><dt>Color</dt><dd>'+pk(s.c)+'</dd></div><div><dt>Fase</dt><dd>'+PHN[sk.ph]+'</dd></div><div><dt>Número</dt><dd>'+(1+Math.floor(r()*30))+'</dd></div></dl></div>';
+  o+=evHTML(dt,[sg]);
   AREAS.forEach(function(A){o+='<div class="hsec"><b>'+A[1]+'</b><p>'+areaTx(A[0],A[2],sg,sk,el)+'</p></div>'});
   o+='<div class="hsec"><b>Consejo del día</b><p>'+pk(TIPS[hSign])+' '+PHT[sk.ph]+'</p></div>';
   var hs=houseOf(sk.P.sol,sg),hj=houseOf(sk.P.jup,sg),ht=houseOf(sk.P.sat,sg);
