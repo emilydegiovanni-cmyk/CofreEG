@@ -2116,6 +2116,19 @@ renderHead=function(){
  $('usB').innerHTML='<i>'+GC+'</i>'+esc(S.names[1]);
  renderSky();
 };
+/* Todo lo que depende del día se actualiza solo */
+function dayStr(){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()}
+var lastDayStr=dayStr();
+function liveTick(force){
+ var ds=dayStr(),ch=ds!==lastDayStr;lastDayStr=ds;
+ try{
+  renderSky();
+  if(ch||force||$('v-horo').classList.contains('on'))renderHoro();
+  if(ch&&$('v-diario').classList.contains('on')&&document.activeElement.tagName!=='TEXTAREA')renderDiario();
+ }catch(e){}
+}
+setInterval(function(){if(!document.hidden)liveTick(false)},60000);
+['visibilitychange','focus','pageshow','online'].forEach(function(ev){(ev==='visibilitychange'?document:window).addEventListener(ev,function(){if(!document.hidden)liveTick(true)})});
 var _go2=go;
 go=function(v){if(v==='horo'&&hSign!=='juntos')hSign=S.me===0?'aries':'cancer';_go2(v)};
 
@@ -2194,7 +2207,18 @@ function start(){
   }).catch(function(x){ if(x&&x.status===undefined&&mySlot!==null&&!navigator.onLine){start()} else {sess=null;lsSet(SK,null);loginUI()} });
  }else loginUI();
 })();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator){
+ var hadCtl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(function(reg){
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)reg.update().catch(function(){})});
+  setInterval(function(){reg.update().catch(function(){})},30*60000);
+ }).catch(function(){});
+ navigator.serviceWorker.addEventListener('controllerchange',function(){
+  if(!hadCtl){hadCtl=true;return}
+  var a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;
+  location.reload();
+ });
+}
 })();
 </script>
 </body>
