@@ -2060,17 +2060,19 @@ function areaTx(key,houses,sg,sk,el){
  if(h2.length<2)h2.push(PB[key][el]);
  return h2.join(' ');
 }
+var WD=['Domingo, día del Sol: pide brillo propio, descanso y cosas hechas con ganas.','Lunes, día de la Luna: se siente todo más a flor de piel y conviene empezar suave.','Martes, día de Marte: hay energía para animarse y resolver lo pendiente.','Miércoles, día de Mercurio: ideal para hablar claro, escribir y poner ideas en orden.','Jueves, día de Júpiter: se abre la puerta a lo generoso, lo grande y lo que crece.','Viernes, día de Venus: pide placer, belleza y tiempo para el vínculo.','Sábado, día de Saturno: ordena, sostiene y premia lo que se hace con paciencia.'];
+function dgr(x){return Math.floor(x%30)+'°'}
 function renderHoro(){
  var dt=new Date(),k=dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate(),r=rng('h'+hSign+k);
  var hd=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});hd=hd.charAt(0).toUpperCase()+hd.slice(1);
- $('hDate').textContent='Hoy es '+hd;HDAY=k;
+ $('hDate').textContent='Hoy es '+hd+' · actualizado '+dt.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});HDAY=k;
  document.querySelectorAll('#hTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===hSign)});
  var sk=skyNow(dt),mi=Math.floor(sk.P.lun/30),el=mi%4,sun=Math.floor(sk.P.sol/30),rA=(mi+12)%12,rC=(mi-3+12)%12,o='';
  function pk(a){return a[Math.floor(r()*a.length)]}
  if(hSign==='juntos'){
   var sa=ASC[rA]!==undefined?ASC[rA]:1,sc=ASC[rC]!==undefined?ASC[rC]:1,tot=sa+sc,pc=Math.round(50+tot*8.3),lab=pc>=85?'muy alta':pc>=70?'buena':pc>=60?'media':'a cuidar con ternura';
   var hA=houseOf(sk.P.lun,0),hC=houseOf(sk.P.lun,3);
-  o+='<div class="hc" style="--c1:#FF5A36;--c2:#2BB8F0"><span class="fe">Sol en '+SG[sun]+' · Luna en '+SG[mi]+' · '+PHN[sk.ph]+'</span><h3>Los dos, hoy</h3><p>'+JM[mi]+'</p>';
+  o+='<div class="hc" style="--c1:#FF5A36;--c2:#2BB8F0"><span class="fe">Sol en '+SG[sun]+' '+dgr(sk.P.sol)+' · Luna en '+SG[mi]+' '+dgr(sk.P.lun)+' · '+PHN[sk.ph]+'</span><h3>Los dos, hoy</h3><p><em>'+WD[dt.getDay()]+'</em></p><p>'+JM[mi]+'</p>';
   o+='<div class="meter"><span>Sintonía del día</span><b>'+pc+'%</b><i><em style="width:'+pc+'%"></em></i><small>'+lab+'</small></div></div>';
   o+='<div class="hsec"><b>Qué pasa con cada uno</b><div class="chips"><span style="--c:'+TH[0].ac+'">Aries · Luna '+aspTx(rA)+'</span><span style="--c:'+TH[1].ac+'">Cáncer · Luna '+aspTx(rC)+'</span></div><p><strong>Aries:</strong> la Luna pasa por su casa '+hA+' y activa '+HT[hA-1]+'. '+REL.aries[rA]+'</p><p style="margin-top:8px"><strong>Cáncer:</strong> la Luna pasa por su casa '+hC+' y activa '+HT[hC-1]+'. '+REL.cancer[rC]+'</p></div>';
   var tone=(sa>=2&&sc>=2)?'Hoy la Luna los trata bien a los dos: lo que uno propone, el otro lo recibe con facilidad.':(sa<2&&sc<2&&(sa===0||sc===0)&&(sa===0&&sc===0))?'La Luna los tensa a los dos al mismo tiempo: hay más chance de roces. Bajen el ritmo y no tomen todo personal.':((sa>=2&&sc===0)||(sc>=2&&sa===0))?'Uno de los dos la pasa más fácil que el otro hoy. Si alguno está más sensible o inquieto, el otro puede ser su apoyo.':'Hoy cada uno va un poco a su ritmo. No hace falta forzar la sincronía: se encuentran en lo simple.';
@@ -2083,7 +2085,7 @@ function renderHoro(){
  }else{
   var s=HS[hSign],sg=hSign==='aries'?0:3,rel=(mi-sg+12)%12,hm=houseOf(sk.P.lun,sg);
   var main=sk.ev.length?MA[sk.ev[0].k][sk.ev[0].t?0:1]:REL[hSign][rel];
-  o+='<div class="hc" style="--c1:'+s.c1+';--c2:'+s.c2+'"><span class="fe">'+s.f+' · Luna en '+SG[mi]+' · casa '+hm+'</span><h3>'+s.n+'</h3><p>'+MH[hm-1]+'</p><p>'+main+'</p><dl><div><dt>Color</dt><dd>'+pk(s.c)+'</dd></div><div><dt>Fase</dt><dd>'+PHN[sk.ph]+'</dd></div><div><dt>Número</dt><dd>'+(1+Math.floor(r()*30))+'</dd></div></dl></div>';
+  o+='<div class="hc" style="--c1:'+s.c1+';--c2:'+s.c2+'"><span class="fe">'+s.f+' · Sol en '+SG[sun]+' '+dgr(sk.P.sol)+' · Luna en '+SG[mi]+' '+dgr(sk.P.lun)+' · casa '+hm+'</span><h3>'+s.n+'</h3><p><em>'+WD[dt.getDay()]+'</em></p><p>'+MH[hm-1]+'</p><p>'+main+'</p><dl><div><dt>Color</dt><dd>'+pk(s.c)+'</dd></div><div><dt>Fase</dt><dd>'+PHN[sk.ph]+'</dd></div><div><dt>Número</dt><dd>'+(1+Math.floor(r()*30))+'</dd></div></dl></div>';
   AREAS.forEach(function(A){o+='<div class="hsec"><b>'+A[1]+'</b><p>'+areaTx(A[0],A[2],sg,sk,el)+'</p></div>'});
   o+='<div class="hsec"><b>Consejo del día</b><p>'+pk(TIPS[hSign])+' '+PHT[sk.ph]+'</p></div>';
   var hs=houseOf(sk.P.sol,sg),hj=houseOf(sk.P.jup,sg),ht=houseOf(sk.P.sat,sg);
