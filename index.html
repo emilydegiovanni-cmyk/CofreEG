@@ -560,7 +560,7 @@ textarea:focus{outline:none;border-color:var(--rose)}
 <div class="tabs2" id="hTabs"><button data-s="aries" class="on">Aries</button><button data-s="cancer">Cáncer</button><button data-s="juntos">Los dos</button></div>
 <div id="hCard"></div>
 <div class="hjoin" id="hJoin"></div>
-<p class="note">La posición de la Luna y el Sol es la real de hoy; los textos son nuestros, para entretenerse.</p>
+<p class="note">Las posiciones del Sol, la Luna y los planetas se calculan astronómicamente para este momento, con la fecha y hora de tu celular. Los textos son nuestros, para entretenerse.</p>
 </section>
 
 </main>
@@ -1951,7 +1951,7 @@ cancer:{n:'Cáncer',f:'Agua',c1:'#2BB8F0',c2:'#7C9BFF',
 join:['Fuego y agua: hoy se equilibran si uno pone ganas y el otro calma.','Aries propone, Cáncer cuida el ritmo. Buen día para un plan en común.','Si uno acelera, el otro puede frenar con una sonrisa.','Hoy se entienden mejor haciendo algo juntos que hablándolo.','Un plan simple y sin apuro les sale redondo.']};
 var hSign='aries',HDAY='';
 var SG=['Aries','Tauro','Géminis','Cáncer','Leo','Virgo','Libra','Escorpio','Sagitario','Capricornio','Acuario','Piscis'];
-function moonLon(dt){var d=(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate(),15)-Date.UTC(2000,0,1,12))/86400000,R=Math.PI/180;
+function moonLon(dt){var d=(dt.getTime()-Date.UTC(2000,0,1,12))/86400000,R=Math.PI/180;
  var L=218.316+13.176396*d,M=134.963+13.064993*d,Ms=357.529+0.98560028*d,D=297.850+12.190749*d;
  var l=L+6.289*Math.sin(M*R)+1.274*Math.sin((2*D-M)*R)+0.658*Math.sin(2*D*R)+0.214*Math.sin(2*M*R)-0.186*Math.sin(Ms*R);
  return ((l%360)+360)%360}
@@ -2043,7 +2043,7 @@ var PHT=['Tiempo de sembrar intenciones.','Lo que empezaste toma fuerza.','Momen
 var ASPN=[[0,'conjunción',1],[60,'sextil',1],[90,'cuadratura',0],[120,'trígono',1],[180,'oposición',0]];
 function houseOf(lon,sg){return((Math.floor(lon/30)-sg+12)%12)+1}
 function skyNow(dt){
- var n=aDay(dt.getFullYear(),dt.getMonth(),dt.getDate()),P={sol:aSun(n).lon,lun:moonLon(dt)},RE={};
+ var n=(dt.getTime()-Date.UTC(1999,11,31,0))/86400000,P={sol:aSun(n).lon,lun:moonLon(dt)},RE={};
  ['mer','ven','mar','jup','sat'].forEach(function(k){P[k]=aPl(k,n)});
  ['mer','ven','mar'].forEach(function(k){var a=aPl(k,n-1),b=aPl(k,n+1);RE[k]=(((b-a+540)%360)-180)<0});
  var el=(P.lun-P.sol+360)%360,ph=Math.floor(((el+22.5)%360)/45);
